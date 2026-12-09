@@ -43,6 +43,7 @@
   // - image: ruta local (images/...) o URL. Los proyectos con imagen se muestran como tarjeta grande.
   // - demoUrl: demo publicada. Si se deja vacío, se usa la web indicada en GitHub (campo "homepage").
   // - codeUrl: '' para proyectos sin repositorio público; se muestran igualmente, sin botón de código.
+  // - docUrl: PDF con la presentación del proyecto (presentaciones/<proyecto>/presentacion.pdf).
   // - technologies: etiquetas. Si se omite, se usa el lenguaje principal que detecta GitHub.
   const details = {
     apiTpvRestaurante: {
@@ -61,6 +62,7 @@
       technologies: ['HTML', 'CSS', 'JavaScript', 'SEO', 'Schema.org']
     },
     'cortijo-gran-capitan': {
+      docUrl: 'presentaciones/cortijo-gran-capitan/presentacion.pdf',
       title: 'Cortijo Gran Capitán',
       description: 'Sitio web publicado sobre WordPress, preparado como plataforma editable para presentar el cortijo y sus contenidos.',
       demoUrl: 'https://cortijo-gran-capitan.freedev.app/',
@@ -68,6 +70,7 @@
       technologies: ['WordPress', 'PHP', 'MySQL']
     },
     tallerapp: {
+      docUrl: 'presentaciones/tallerapp/presentacion.pdf',
       title: 'Taller Genil',
       description: 'Gestión de un taller mecánico: reparaciones con piezas y mano de obra por horas, facturas imprimibles, clientes, estadísticas de ventas con gráficos y área privada para que cada cliente consulte sus facturas. Con login por roles, contraseñas cifradas y protección CSRF.',
       image: 'images/tallerapp-preview.jpg',
@@ -103,6 +106,7 @@
       technologies: ['HTML', 'CSS', 'JavaScript']
     },
     proyectofinal: {
+      docUrl: 'presentaciones/proyectofinal/presentacion.pdf',
       title: 'A pata coja',
       description: 'Proyecto final: web de turismo de naturaleza con rutas y actividades al aire libre.',
       image: 'https://raw.githubusercontent.com/jacinto270/proyectofinal/main/assets/img/barranquismo.jpg',
@@ -181,6 +185,7 @@
       technologies: ['PHP', 'CSS']
     },
     directores: {
+      docUrl: 'presentaciones/directores/presentacion.pdf',
       title: 'Directores',
       description: 'Catálogo de películas y directores con registro de usuarios, verificación por correo, inicio de sesión y panel de gestión.',
       image: 'images/directores-preview.jpg',
@@ -234,6 +239,7 @@
       image: custom.image || '',
       demoUrl: custom.demoUrl || repository.homepage || '',
       codeUrl,
+      docUrl: custom.docUrl || '',
       technologies: custom.technologies || (language ? [language] : [])
     };
   };
@@ -295,6 +301,9 @@
     }
     if (project.codeUrl) {
       links.append(externalLink('project-link', 'Código ↗', project.codeUrl, `Ver código de ${project.title} en GitHub`));
+    }
+    if (project.docUrl) {
+      links.append(externalLink('project-link', 'Presentación ↗', project.docUrl, `Ver la presentación de ${project.title} en PDF`));
     }
     body.append(links);
 
