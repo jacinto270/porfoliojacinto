@@ -62,8 +62,13 @@
   const load = async () => {
     try {
       const repositories = await fetchRepositories();
-      const total = render(repositories.map(repo => toProject(repo.name, repo)));
-      setStatus(`${total} proyectos públicos, sincronizados con GitHub.`);
+      const published = repositories.map(repo => toProject(repo.name, repo));
+      // Proyectos sin repositorio público (codeUrl vacío): GitHub no los devuelve, así que se añaden aquí.
+      const local = Object.keys(details)
+        .filter(name => details[name].codeUrl === '' && !repositories.some(repo => repo.name === name))
+        .map(name => toProject(name));
+      const total = render([...local, ...published]);
+      setStatus(`${total} proyectos.`);
     } catch (error) {
       console.error('No se pudieron cargar los repositorios de GitHub.', error);
       // Sin conexión con GitHub se muestra la lista configurada en projects-data.js.

@@ -4,27 +4,29 @@
   const githubUser = 'jacinto270';
 
   // Proyectos que aparecen en la página principal (máximo 3).
-  const featured = ['demoviedb', 'paginaparfum2', 'bibliotecaapp'];
+  const featured = ['piscinas-amezcua', 'tallerapp', 'paginaparfum2'];
 
-  // Orden en proyectos.html. Los repositorios que no estén aquí aparecen al final.
+  // Orden en proyectos.html: primero las webs más llamativas. Los repositorios que no estén aquí aparecen al final.
   const order = [
+    'piscinas-amezcua',
     'tallerapp',
-    'demoviedb',
     'paginaparfum2',
-    'bibliotecaapp',
-    'proyectofinal',
+    'demoviedb',
     'pasapalabra',
+    'proyectofinal',
+    'bibliotecaapp',
     'galletasvg',
     'adolescente',
+    'mi-lista-de-canciones',
     'porfoliojacinto',
     'porfolio',
+    'cortijo-gran-capitan',
+    'lista-compra',
+    'directores',
+    'peliculas',
+    'login',
     'formulario-t3-practica',
     'ejerciciosjava',
-    'mi-lista-de-canciones',
-    'peliculas',
-    'lista-compra',
-    'login',
-    'directores',
     'uf1842-TF',
     'bola-de-cristal',
     'trabajo1',
@@ -38,13 +40,29 @@
   // Presentación personalizada. Clave = nombre exacto del repositorio en GitHub.
   // - image: ruta local (images/...) o URL. Los proyectos con imagen se muestran como tarjeta grande.
   // - demoUrl: demo publicada. Si se deja vacío, se usa la web indicada en GitHub (campo "homepage").
+  // - codeUrl: '' para proyectos sin repositorio público; se muestran igualmente, sin botón de código.
   // - technologies: etiquetas. Si se omite, se usa el lenguaje principal que detecta GitHub.
   const details = {
+    'piscinas-amezcua': {
+      title: 'Amezcua Piscinas',
+      description: 'Web corporativa para una empresa de construcción, reforma y mantenimiento de piscinas en Granada. Incluye servicios, proyectos antes y después, equipamiento, preguntas frecuentes y canales de contacto.',
+      image: 'https://piscinas-amezcua.vercel.app/assets/compartir-amezcua.jpg',
+      demoUrl: 'https://piscinas-amezcua.vercel.app/',
+      codeUrl: '',
+      technologies: ['HTML', 'CSS', 'JavaScript', 'SEO', 'Schema.org']
+    },
+    'cortijo-gran-capitan': {
+      title: 'Cortijo Gran Capitán',
+      description: 'Sitio web publicado sobre WordPress, preparado como plataforma editable para presentar el cortijo y sus contenidos.',
+      demoUrl: 'https://cortijo-gran-capitan.freedev.app/',
+      codeUrl: '',
+      technologies: ['WordPress', 'PHP', 'MySQL']
+    },
     tallerapp: {
       title: 'Taller Genil',
       description: 'Gestión de un taller mecánico: reparaciones con piezas y mano de obra por horas, facturas imprimibles, clientes, estadísticas de ventas con gráficos y área privada para que cada cliente consulte sus facturas. Con login por roles, contraseñas cifradas y protección CSRF.',
       image: 'images/tallerapp-preview.jpg',
-      demoUrl: '',
+      demoUrl: 'https://tallergenilapp.freedev.app/',
       technologies: ['PHP', 'MySQL', 'JavaScript', 'CSS']
     },
     demoviedb: {
@@ -190,13 +208,16 @@
   const toProject = (name, repository = {}) => {
     const custom = details[name] || {};
     const language = repository.language;
+    const codeUrl = Object.prototype.hasOwnProperty.call(custom, 'codeUrl')
+      ? custom.codeUrl
+      : (repository.html_url || `https://github.com/${githubUser}/${name}`);
     return {
       name,
       title: custom.title || prettifyName(name),
       description: custom.description || repository.description || '',
       image: custom.image || '',
       demoUrl: custom.demoUrl || repository.homepage || '',
-      codeUrl: repository.html_url || `https://github.com/${githubUser}/${name}`,
+      codeUrl,
       technologies: custom.technologies || (language ? [language] : [])
     };
   };
@@ -256,7 +277,9 @@
     if (project.demoUrl) {
       links.append(externalLink('project-link is-primary', 'Ver demo ↗', project.demoUrl, `Ver demo de ${project.title}`));
     }
-    links.append(externalLink('project-link', 'Código ↗', project.codeUrl, `Ver código de ${project.title} en GitHub`));
+    if (project.codeUrl) {
+      links.append(externalLink('project-link', 'Código ↗', project.codeUrl, `Ver código de ${project.title} en GitHub`));
+    }
     body.append(links);
 
     card.append(body);
