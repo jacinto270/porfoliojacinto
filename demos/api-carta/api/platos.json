@@ -1,0 +1,11 @@
+[
+  { "id": 1, "nombre": "Croquetas caseras", "categoria": "entrante", "precio": 8.50, "disponible": true },
+  { "id": 2, "nombre": "Ensalada de la huerta", "categoria": "entrante", "precio": 7.00, "disponible": true },
+  { "id": 3, "nombre": "Salmorejo", "categoria": "entrante", "precio": 6.50, "disponible": false },
+  { "id": 4, "nombre": "Arroz con verduras", "categoria": "principal", "precio": 13.00, "disponible": true },
+  { "id": 5, "nombre": "Merluza a la plancha", "categoria": "principal", "precio": 16.50, "disponible": true },
+  { "id": 6, "nombre": "Carrillada al vino tinto", "categoria": "principal", "precio": 15.00, "disponible": true },
+  { "id": 7, "nombre": "Tarta de queso", "categoria": "postre", "precio": 5.50, "disponible": true },
+  { "id": 8, "nombre": "Natillas caseras", "categoria": "postre", "precio": 4.50, "disponible": true },
+  { "id": 9, "nombre": "Fruta del tiempo", "categoria": "postre", "precio": 3.50, "disponible": true }
+]

@@ -11,6 +11,7 @@
     'piscinas-amezcua',
     'tallerapp',
     'apiTpvRestaurante',
+    'api_carta',
     'paginaparfum2',
     'demoviedb',
     'pasapalabra',
@@ -72,6 +73,13 @@
       image: 'images/tallerapp-preview.jpg',
       demoUrl: 'https://tallergenilapp.freedev.app/',
       technologies: ['PHP', 'MySQL', 'JavaScript', 'CSS']
+    },
+    api_carta: {
+      title: 'La carta de La Alacena',
+      description: 'API REST en PHP y MySQL para gestionar los platos de un restaurante, con clave de acceso para modificar datos, validación y documentación OpenAPI. Incluye una web que muestra la carta.',
+      image: 'images/api-carta-preview.jpg',
+      demoUrl: 'demos/api-carta/index.html',
+      technologies: ['PHP', 'MySQL', 'API REST', 'OpenAPI', 'JavaScript']
     },
     demoviedb: {
       title: 'Archivos de Nevermore',
