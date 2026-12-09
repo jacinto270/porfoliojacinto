@@ -4,7 +4,7 @@
   const githubUser = 'jacinto270';
 
   // Proyectos que aparecen en la página principal (máximo 3).
-  const featured = ['piscinas-amezcua', 'tallerapp', 'paginaparfum2'];
+  const featured = ['piscinas-amezcua', 'tallerapp', 'apiTpvRestaurante'];
 
   // Orden en proyectos.html: primero las webs más llamativas. Los repositorios que no estén aquí aparecen al final.
   const order = [
