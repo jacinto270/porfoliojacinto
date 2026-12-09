@@ -10,6 +10,7 @@
   const order = [
     'piscinas-amezcua',
     'tallerapp',
+    'apiTpvRestaurante',
     'paginaparfum2',
     'demoviedb',
     'pasapalabra',
@@ -43,6 +44,13 @@
   // - codeUrl: '' para proyectos sin repositorio público; se muestran igualmente, sin botón de código.
   // - technologies: etiquetas. Si se omite, se usa el lenguaje principal que detecta GitHub.
   const details = {
+    apiTpvRestaurante: {
+      title: 'Olea · TPV de restaurante',
+      description: 'TPV de restaurante con API REST propia en PHP: plano interactivo de mesas, comandas por pases para cocina, cobros y cierre de caja, y acceso según el puesto. Incluye una carta pública con alérgenos y reservas online verificadas por correo.',
+      image: 'images/apitpvrestaurante-preview.jpg',
+      demoUrl: '',
+      technologies: ['PHP', 'MySQL', 'API REST', 'JavaScript', 'CSS']
+    },
     'piscinas-amezcua': {
       title: 'Amezcua Piscinas',
       description: 'Web corporativa para una empresa de construcción, reforma y mantenimiento de piscinas en Granada. Incluye servicios, proyectos antes y después, equipamiento, preguntas frecuentes y canales de contacto.',
