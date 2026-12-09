@@ -47,6 +47,7 @@
   // - technologies: etiquetas. Si se omite, se usa el lenguaje principal que detecta GitHub.
   const details = {
     apiTpvRestaurante: {
+      docUrl: 'presentaciones/apiTpvRestaurante/presentacion.pdf',
       title: 'Olea · TPV de restaurante',
       description: 'TPV de restaurante con API REST propia en PHP: plano interactivo de mesas, comandas por pases para cocina, cobros y cierre de caja, y acceso según el puesto. Incluye una carta pública con alérgenos y reservas online verificadas por correo.',
       image: 'images/apitpvrestaurante-preview.jpg',
