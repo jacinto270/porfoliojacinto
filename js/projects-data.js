@@ -66,6 +66,7 @@
       docUrl: 'presentaciones/cortijo-gran-capitan/presentacion.pdf',
       title: 'Cortijo Gran Capitán',
       description: 'Sitio web publicado sobre WordPress, preparado como plataforma editable para presentar el cortijo y sus contenidos.',
+      image: 'images/cortijo-gran-capitan-preview.jpg',
       demoUrl: 'https://cortijo-gran-capitan.freedev.app/',
       codeUrl: '',
       technologies: ['WordPress', 'PHP', 'MySQL']
